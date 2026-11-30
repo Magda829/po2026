@@ -14,13 +14,21 @@ public class SkrzyniaBiegow extends Komponent {
 
     public SkrzyniaBiegow() {}
 
-    public void zwiekszBieg() {
+    public void sprawdzSprzeglo() throws Exception {
+        if(sprzeglo.stanSprzegla == false) {
+            throw new Exception("Wciśnij sprzęgło przy zmianie biegów");
+        }
+    }
+
+    public void zwiekszBieg() throws Exception {
+        sprawdzSprzeglo();
         if (aktualnyBieg < iloscBiegow) {
             aktualnyBieg++;
         }
     }
 
-    public void zmniejszBieg() {
+    public void zmniejszBieg() throws Exception {
+        sprawdzSprzeglo();
         if (aktualnyBieg > 1) {
             aktualnyBieg--;
         };
