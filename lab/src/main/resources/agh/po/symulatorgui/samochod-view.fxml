@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="650.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+
+    <left>
+        <VBox prefWidth="230.0" style="-fx-background-color: #f4f4f4; -fx-border-color: #cccccc; -fx-border-width: 0 1 0 0;">
+
+            <TitledPane animated="false" expanded="true" text="Samochód">
+                <content>
+                    <VBox spacing="8.0">
+                        <padding>
+                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        </padding>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Model" />
+                            <TextField fx:id="carModelField" prefWidth="130.0" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Nr rejestracyjny" />
+                            <TextField fx:id="carRegField" prefWidth="85.0" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Waga" />
+                            <TextField fx:id="carWeightField" prefWidth="135.0" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Prędkość" />
+                            <TextField fx:id="carSpeedField" prefWidth="115.0" />
+                        </HBox>
+                        <HBox spacing="5.0">
+                            <Button fx:id="turnOnBtn" mnemonicParsing="false" text="Włącz" />
+                            <Button fx:id="turnOffBtn" mnemonicParsing="false" text="Wyłącz" />
+                            <Button fx:id="extraBtn" mnemonicParsing="false" text="Button" />
+                        </HBox>
+                    </VBox>
+                </content>
+            </TitledPane>
+
+            <TitledPane animated="false" expanded="true" text="Skrzynia Biegów">
+                <content>
+                    <VBox spacing="8.0">
+                        <padding>
+                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        </padding>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Nazwa" />
+                            <TextField fx:id="gearboxNameField" prefWidth="130.0" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Cena" />
+                            <TextField fx:id="gearboxPriceField" prefWidth="138.0" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Waga" />
+                            <TextField fx:id="gearboxWeightField" prefWidth="135.0" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Bieg" />
+                            <TextField fx:id="gearField" prefWidth="140.0" />
+                        </HBox>
+                        <HBox spacing="8.0">
+                            <Button fx:id="gearUpBtn" mnemonicParsing="false" text="Zwiększ bieg" />
+                            <Button fx:id="gearDownBtn" mnemonicParsing="false" text="Zmniejsz bieg" />
+                        </HBox>
+                    </VBox>
+                </content>
+            </TitledPane>
+
+            <TitledPane animated="false" expanded="true" text="Silnik">
+                <content>
+                    <VBox spacing="8.0">
+                        <padding>
+                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        </padding>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Nazwa" />
+                            <TextField fx:id="engineNameField" prefWidth="130.0" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Cena" />
+                            <TextField fx:id="enginePriceField" prefWidth="138.0" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Waga" />
+                            <TextField fx:id="engineWeightField" prefWidth="135.0" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Obroty" />
+                            <TextField fx:id="rpmField" prefWidth="128.0" />
+                        </HBox>
+                        <HBox spacing="8.0">
+                            <Button fx:id="gasUpBtn" mnemonicParsing="false" text="Dodaj gazu" />
+                            <Button fx:id="gasDownBtn" mnemonicParsing="false" text="Ujmij gazu" />
+                        </HBox>
+                    </VBox>
+                </content>
+            </TitledPane>
+
+            <TitledPane animated="false" expanded="true" text="Sprzęgło">
+                <content>
+                    <VBox spacing="8.0">
+                        <padding>
+                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        </padding>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Nazwa" />
+                            <TextField fx:id="clutchNameField" prefWidth="130.0" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Cena" />
+                            <TextField fx:id="clutchPriceField" prefWidth="138.0" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Waga" />
+                            <TextField fx:id="clutchWeightField" prefWidth="135.0" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Stan" />
+                            <TextField fx:id="clutchStateField" prefWidth="140.0" />
+                        </HBox>
+                        <HBox spacing="8.0">
+                            <Button fx:id="pressClutchBtn" mnemonicParsing="false" text="Naciśnij" />
+                            <Button fx:id="releaseClutchBtn" mnemonicParsing="false" text="Zwolinij" />
+                        </HBox>
+                    </VBox>
+                </content>
+            </TitledPane>
+
+        </VBox>
+    </left>
+
+    <center>
+        <Pane fx:id="mapPane" style="-fx-background-color: #d79cc8;">
+
+            <HBox alignment="CENTER" layoutX="350.0" layoutY="10.0" spacing="8.0">
+                <Label text="Samochód:" />
+                <ComboBox fx:id="carSelectorCombo" prefWidth="160.0" />
+                <Button fx:id="addCarBtn" mnemonicParsing="false" text="Dodaj nowy" />
+                <Button fx:id="removeCarBtn" mnemonicParsing="false" text="Usuń" />
+            </HBox>
+
+            <Label layoutX="10.0" layoutY="35.0" text="Mapa" />
+
+            <VBox alignment="CENTER" layoutX="10.0" layoutY="55.0" spacing="2.0">
+                <Label text="Car" />
+            <ImageView fitHeight="136.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@car.png" />
+               </image>
+            </ImageView>
+            </VBox>
+
+        </Pane>
+    </center>
+
+</BorderPane>
