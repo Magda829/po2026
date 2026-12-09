@@ -9,7 +9,7 @@ public class Pozycja {
         this.y = y;
     }
 
-    public void aktualizujPozycję(double deltaX, double deltaY) {
+    public void aktualizujPozycje(double deltaX, double deltaY) {
         x += deltaX;
         y += deltaY;
     }
@@ -29,8 +29,7 @@ public class Pozycja {
         if (odleglosc > 0) {
             double dx = V * dt * deltaX / odleglosc;
             double dy = V * dt * deltaY / odleglosc;
-            x += dx;
-            y += dy;
+            aktualizujPozycje(dx, dy);
         }
     }
 }

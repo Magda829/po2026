@@ -29,7 +29,7 @@ public class SkrzyniaBiegow extends Komponent {
 
     public void zmniejszBieg() throws Exception {
         sprawdzSprzeglo();
-        if (aktualnyBieg > 1) {
+        if (aktualnyBieg > 0) {
             aktualnyBieg--;
         };
     }
