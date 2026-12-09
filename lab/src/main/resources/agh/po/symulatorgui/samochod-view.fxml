@@ -148,7 +148,7 @@
 
             <VBox alignment="CENTER" layoutX="10.0" layoutY="55.0" spacing="2.0">
                 <Label text="Car" />
-            <ImageView fitHeight="136.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="78.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" style="visibility: 1;">
                <image>
                   <Image url="@car.png" />
                </image>

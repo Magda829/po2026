@@ -6,8 +6,11 @@ public class Samochod {
     protected String model;
     protected int maxV;
 
-    Silnik silnik = new Silnik(8000, 1000);
+    Silnik silnik = new Silnik(8000);
     SkrzyniaBiegow skrzynia = new SkrzyniaBiegow();
+
+    public Samochod() throws IllegalAccessException {
+    }
 
     public static void main(String[] args) {
     }
