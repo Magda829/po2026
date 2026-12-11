@@ -1,38 +1,112 @@
 @startuml
 left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 20
+skinparam ranksep 50
 
-' TODO: zastąpcie "Użytkownik" właściwą nazwą aktora (np. Klient, Pracownik,
-' Administrator...) i dodajcie kolejnych aktorów, jeśli ich macie więcej.
-actor "Użytkownik" as User
-
-package "Nazwa waszej aplikacji" {
-
-    ' TODO: to są tylko przykładowe, generyczne przypadki użycia.
-    ' Zastąpcie je / dopiszcie własne, dopasowane do waszego tematu projektu.
-    usecase "Zaloguj się" as UC_Login
-    usecase "Przeglądaj dane" as UC_Browse
-    usecase "Dodaj nowy element" as UC_Add
-    usecase "Edytuj istniejący element" as UC_Edit
-    usecase "Usuń element" as UC_Delete
-
-    User --> UC_Login
-    User --> UC_Browse
-    User --> UC_Add
-    User --> UC_Edit
-    User --> UC_Delete
-
-    ' Przykład relacji <<include>> — UC_Add zawsze wymaga bycia zalogowanym.
-    UC_Add .> UC_Login : <<include>>
-    UC_Edit .> UC_Login : <<include>>
-    UC_Delete .> UC_Login : <<include>>
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
 }
 
-' Wskazówki:
-' - left to right direction układa aktorów po lewej, przypadki po prawej
-'   (czytelniejsze przy więcej niż 1 aktorze).
-' - <<include>> = przypadek ZAWSZE wywołuje inny jako swoją część.
-' - <<extend>> = przypadek OPCJONALNIE rozszerza inny, tylko w pewnych warunkach.
-' - Grupujcie powiązane przypadki użycia w podpakiety (package "Nazwa grupy" { ... }),
-'   jeśli macie ich więcej niż 5-6 — tak jak w materiale z zajęć (system biblioteczny).
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #1E293B
+}
+
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #94A3B8
+}
+
+skinparam arrow {
+  Color #475569
+  FontColor #334155
+}
+
+actor "Klient" as Client
+actor "Pracownik\n(Doradca klienta)" as Staff
+actor "Menedżer" as Manager
+actor "System / Zegar" as Clock <<system>>
+
+rectangle "System Zarządzania Programem Lojalnościowym" {
+
+  package "Konto, punkty i poziomy" {
+    usecase "Przeglądaj saldo punktów, exp\ni aktualny poziom" as UC_ViewStatus
+    usecase "Przeglądaj historię punktów\ni ukończonych misji" as UC_ViewHistory
+    usecase "Zaktualizuj poziom lojalnościowy\n(na podstawie exp)" as UC_UpdateTier
+    usecase "Zastosuj mnożnik poziomu\ni stały rabat" as UC_ApplyTierBenefits
+  }
+
+  package "Naliczanie punktów i misje" {
+    usecase "Zdobądź punkty za zakupy" as UC_EarnPurchase
+    usecase "Zapisz się do newslettera" as UC_Newsletter
+    usecase "Wypełnij ankietę satysfakcji" as UC_Survey
+    usecase "Poleć aplikację znajomemu" as UC_Refer
+    usecase "Weź udział w misji\ni odbierz nagrodę" as UC_Mission
+    usecase "Zarejestruj / zatwierdź\naktywność klienta" as UC_StaffRegisterActivity
+  }
+
+  package "Wygasanie punktów" {
+    usecase "Sprawdź zbliżające się\nwygasanie punktów (np. za 20 dni)" as UC_CheckExpiring
+    usecase "Wygaszaj przeterminowane punkty" as UC_ExpirePoints
+  }
+
+  package "Katalog nagród" {
+    usecase "Przeglądaj katalog nagród\ndostępnych dla poziomu" as UC_BrowseRewards
+    usecase "Wymień punkty na nagrodę" as UC_RedeemReward
+    usecase "Wygeneruj rabat na\nnastępne zakupy" as UC_GenDiscount
+    usecase "Zarezerwuj / wydaj\nnagrodę rzeczową" as UC_IssuePhysical
+  }
+
+  package "Administracja programem" {
+    usecase "Zarządzaj progami poziomów\ni mnożnikami" as UC_ManageTiers
+    usecase "Zarządzaj misjami i ankietami" as UC_ManageMissions
+    usecase "Zarządzaj katalogiem nagród" as UC_ManageRewards
+    usecase "Konfiguruj czas ważności\npunktów i powiadomień" as UC_ManageExpiryRules
+  }
+
+  ' Wewnętrzne zależności (include / extend) — pogrupowane na końcu wnętrza systemu
+  UC_EarnPurchase ..> UC_ApplyTierBenefits : <<include>>
+  UC_EarnPurchase ..> UC_UpdateTier : <<include>>
+  UC_Newsletter ..> UC_UpdateTier : <<include>>
+  UC_Survey ..> UC_UpdateTier : <<include>>
+  UC_Refer ..> UC_UpdateTier : <<include>>
+  UC_Mission ..> UC_UpdateTier : <<include>>
+
+  UC_StaffRegisterActivity ..> UC_EarnPurchase : <<extend>>
+  UC_StaffRegisterActivity ..> UC_Mission : <<extend>>
+
+  UC_RedeemReward ..> UC_BrowseRewards : <<include>>
+  UC_RedeemReward ..> UC_GenDiscount : <<extend>>\n[nagroda: rabat]
+  UC_RedeemReward ..> UC_IssuePhysical : <<extend>>\n[nagroda: rzeczowa]
+}
+
+' Powiązania aktorów (pogrupowane wg aktora)
+Client --> UC_ViewStatus
+Client --> UC_ViewHistory
+Client --> UC_EarnPurchase
+Client --> UC_Newsletter
+Client --> UC_Survey
+Client --> UC_Refer
+Client --> UC_Mission
+Client --> UC_CheckExpiring
+Client --> UC_BrowseRewards
+Client --> UC_RedeemReward
+
+Staff --> UC_ViewStatus
+Staff --> UC_ViewHistory
+Staff --> UC_StaffRegisterActivity
+Staff --> UC_RedeemReward
+
+Manager --> UC_ManageTiers
+Manager --> UC_ManageMissions
+Manager --> UC_ManageRewards
+Manager --> UC_ManageExpiryRules
+
+Clock --> UC_ExpirePoints
+Clock --> UC_CheckExpiring
 
 @enduml
