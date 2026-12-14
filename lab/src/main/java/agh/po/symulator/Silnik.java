@@ -4,6 +4,11 @@ public class Silnik extends Komponent {
     protected int maxObroty;
     protected int obroty;
 
+    public Silnik() {
+        super();
+        maxObroty = 8000;
+    }
+
     public Silnik(int maxObroty) throws IllegalAccessException {
         this.maxObroty = maxObroty;
         this.obroty = obroty;

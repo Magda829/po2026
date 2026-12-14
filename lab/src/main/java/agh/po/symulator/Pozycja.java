@@ -4,6 +4,10 @@ public class Pozycja {
     protected double x;
     protected double y;
 
+    public Pozycja() {
+        this(0,0);
+    }
+
     public Pozycja(double x, double y) {
         this.x = x;
         this.y = y;
