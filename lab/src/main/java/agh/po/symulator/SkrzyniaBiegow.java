@@ -12,7 +12,9 @@ public class SkrzyniaBiegow extends Komponent {
         this.aktualnePrzelozenie = aktualnePrzelozenie;
     }
 
-    public SkrzyniaBiegow() {}
+    public SkrzyniaBiegow() {
+
+    }
 
     public void sprawdzSprzeglo() throws Exception {
         if(sprzeglo.stanSprzegla == false) {
@@ -40,6 +42,10 @@ public class SkrzyniaBiegow extends Komponent {
 
     public double getAktPrzelozenie() {
         return aktualnePrzelozenie;
+    }
+
+    public Sprzeglo getSprzeglo() {
+        return sprzeglo;
     }
 }
 
