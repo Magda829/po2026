@@ -4,7 +4,7 @@ import junit.framework.TestCase;
 
 public class SkrzyniaBiegowTest extends TestCase {
 
-    public void testSprawdzSprzeglo() throws Exception {
+    public void testSprawdzSprzeglo() {
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow(0, 6, 1);
         try {
             skrzynia.zwiekszBieg();

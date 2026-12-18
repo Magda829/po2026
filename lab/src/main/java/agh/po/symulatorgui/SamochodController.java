@@ -2,23 +2,167 @@ package agh.po.symulatorgui;
 import agh.po.symulator.Samochod;
 import agh.po.symulator.SkrzyniaBiegow;
 import agh.po.symulator.Sprzeglo;
-import agh.po.symulator.Komponent;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
-import javax.swing.text.html.ImageView;
-import java.awt.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class SamochodController {
 
+    public Button startButton;
+    public Button stopButton;
+    public Button Button;
+    public TextField carModelTextField;
+    public TextField numberTextField;
+    public TextField carWeightTextField;
+    public TextField speedTextField;
+    public Button gearUpButton;
+    public Button gearDownButton;
+    public TextField gearboxNameTextField;
+    public TextField gearboxPriceTextField;
+    public TextField gearboxWeightTextField;
+    public TextField gearTextField;
+    public Button gasUpButton;
+    public Button gasDownButton;
+    public TextField engineNameTextField;
+    public TextField enginePriceTextField;
+    public TextField engineWeightTextField;
+    public TextField rpmTextField;
+    public Button clutchDownButton;
+    public Button clutchUpButton;
+    public TextField clutchNameTextField;
+    public TextField clutchPriceTextField;
+    public TextField clutchWeightTextField;
+    public TextField clutchStateTextField;
+    public ComboBox carComboBox;
+    public Button addNewButton;
+    public Button removeButton;
+    public ImageView carView;
     private int obroty_zmiana = 500;
     private final ObservableList<Samochod> samochody = FXCollections.observableArrayList();
-    //private Samochod samochod2 = new Samochod("Fiat", "KR 12345", 6);
+    private Samochod samochod;
+    private SkrzyniaBiegow skrzynia;
+    private Sprzeglo sprzeglo;
 
-    public void onStart()
-    {}
+    public void onStartButton() {
+        samochod.wlacz();
+        System.out.println("Samochod wlaczony");
+        refresh();
+    }
+
+    public void onStopButton() {
+        samochod.wylacz();
+        System.out.println("Samochod wylaczony");
+    }
+    public void onGasUpButton() {
+        try {
+            samochod.getSilnik().zmniejszObroty(obroty_zmiana);
+            refresh();
+        } catch(Exception e) {
+            pokazBlad(e.getMessage());
+        }
+    }
+
+    public void onGasDownButton() {
+        try {
+            samochod.getSilnik().zwiekszObroty(obroty_zmiana);
+            refresh();
+        } catch(Exception e) {
+            pokazBlad(e.getMessage());
+        }
+    }
+
+    public void onAddNewButton() {}
+
+    public void onRemoveButton() {}
+
+    public void onGearUpButton() {
+        try {
+            samochod.getSkrzynia().zwiekszBieg();
+            refresh();
+        } catch(Exception e) {
+            pokazBlad(e.getMessage());
+        }
+    }
+
+    public void onGearDownButton() {
+        try {
+            samochod.getSkrzynia().zmniejszBieg();
+            refresh();
+        } catch(Exception e) {
+            pokazBlad(e.getMessage());
+        }
+    }
+
+    public void onClutchUpButton() {
+        samochod.getSkrzynia().getSprzeglo().zwolnij();
+        refresh();
+    }
+
+    public void onClutchDownButton() {
+        samochod.getSkrzynia().getSprzeglo().wcisnij();
+        refresh();
+    }
+
+    public void onButton() {}
+
+    private void pokazBlad(String wiadomosc) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Błąd");
+        alert.setHeaderText(null);
+        alert.setContentText(wiadomosc);
+        alert.showAndWait();
+    }
+
+    private void refresh() {
+        carModelTextField.setText(samochod.getModel());
+        numberTextField.setText(samochod.getNumber());
+        carWeightTextField.setText(String.valueOf(samochod.getWaga()));
+        speedTextField.setText(String.valueOf(samochod.getAktPredkosc()));
+
+        engineNameTextField.setText(String.valueOf(samochod.getSilnik().getNazwa()));
+        enginePriceTextField.setText(String.valueOf(samochod.getSilnik().getCena()));
+        engineWeightTextField.setText(String.valueOf(samochod.getSilnik().getWaga()));
+        //engineNameTextField.setText(String.valueOf(samochod.getSilnik().getNazwa()));
+
+        gearboxNameTextField.setText(String.valueOf(samochod.getSkrzynia().getNazwa()));
+        gearboxPriceTextField.setText(String.valueOf(samochod.getSkrzynia().getCena()));
+        gearboxWeightTextField.setText(String.valueOf(samochod.getSkrzynia().getWaga()));
+        gearTextField.setText(String.valueOf(samochod.getSkrzynia().getAktBieg()));
+
+        clutchNameTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getNazwa()));
+        clutchPriceTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getCena()));
+        clutchWeightTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getWaga()));
+        clutchStateTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getStanSprzegla()));
+
+        carView.setTranslateX(samochod.getPozycja().getX());
+        carView.setTranslateY(samochod.getPozycja().getY());
+    }
+
+    public void initialize() {
+        Image img = new Image(getClass().getResource("car.png").toExternalForm());
+        carView.setImage(img);
+        carView.setTranslateX(0);
+        carView.setTranslateY(0);
+        try {
+            samochody.add(new Samochod("Fiat", "KR 12345", 5));
+        } catch(Exception e) {
+            pokazBlad(e.getMessage());
+        }
+        try {
+            samochody.add(new Samochod("Audi", "KR 67890", 6));
+        } catch(Exception e) {
+            pokazBlad(e.getMessage());
+        }
+        carComboBox.setItems(samochody);
+        carComboBox.getSelectionModel().selectFirst();
+        samochod = (Samochod) carComboBox.getSelectionModel().getSelectedItem();
+        refresh();
+    }
+
 
 }

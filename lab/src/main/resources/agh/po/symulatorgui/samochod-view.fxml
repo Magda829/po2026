@@ -13,271 +13,336 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="762.0" prefWidth="1080.0" style="-fx-background-color: #D8E2DC;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane fx:controller="agh.po.symulatorgui.SamochodController" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+        maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="762.0" prefWidth="1080.0" style="-fx-background-color: #D8E2DC;">
     <left>
-        <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="762.0" prefWidth="222.0" BorderPane.alignment="CENTER">
-            <children>
-                <TitledPane alignment="CENTER" collapsible="false" prefHeight="190.0" prefWidth="222.0" style="-fx-border-color: #000000; -fx-background-color: #F4ACB7; -fx-background-color: white;" text="Samochód" textFill="#45353a">
-                    <content>
-                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="161.0" prefWidth="221.0" style="-fx-background-color: F2EBFB;">
-                            <children>
-                                <Label layoutX="7.0" layoutY="8.0" text="Model" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="13.0" />
-                                    </font>
-                                </Label>
-                                <Label layoutX="7.0" layoutY="40.0" text="Numer Rejestracyjny" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Label layoutX="7.0" layoutY="72.0" text="Waga" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Label layoutX="7.0" layoutY="104.0" text="Prędkość" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Button fx:id="startButton" layoutX="7.0" layoutY="132.0" mnemonicParsing="false" prefHeight="23.0" prefWidth="53.0" style="-fx-background-color: #AF979E;" text="Włącz" textFill="WHITE">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Button>
-                                <Button fx:id="stopButton" layoutX="80.5" layoutY="132.0" mnemonicParsing="false" prefHeight="23.0" prefWidth="53.0" style="-fx-background-color: #AF979E;" text="Wyłącz" textFill="WHITE">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Button>
-                                <Button fx:id="Button" layoutX="154.0" layoutY="132.0" mnemonicParsing="false" prefHeight="23.0" prefWidth="53.0" style="-fx-background-color: #AF979E;" text="Button" textFill="WHITE">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Button>
-                                <TextField fx:id="carModelTextField" editable="false" layoutX="47.0" layoutY="4.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                                <TextField fx:id="numberTextField" editable="false" layoutX="123.0" layoutY="36.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="83.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                                <TextField fx:id="carWeightTextField" editable="false" layoutX="47.0" layoutY="68.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                                <TextField fx:id="speedTextField" editable="false" layoutX="59.0" layoutY="98.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="148.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                            </children>
-                        </AnchorPane>
-                    </content>
-                    <font>
-                        <Font name="Calibri Bold" size="14.0" />
-                    </font>
-                </TitledPane>
-                <TitledPane alignment="CENTER" collapsible="false" prefHeight="190.0" prefWidth="222.0" style="-fx-border-color: #000000; -fx-background-color: #F4ACB7;" text="Skrzynia biegów" textFill="#45353a">
-                    <content>
-                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="164.0" prefWidth="221.0" style="-fx-background-color: F2EBFB;">
-                            <children>
-                                <Label layoutX="7.0" layoutY="8.0" text="Nazwa" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Label layoutX="7.0" layoutY="40.0" text="Cena" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Label layoutX="7.0" layoutY="72.0" text="Waga" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Label layoutX="7.0" layoutY="104.0" text="Bieg" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Button fx:id="gearUpButton" layoutX="7.0" layoutY="132.0" mnemonicParsing="false" prefHeight="23.0" prefWidth="90.0" style="-fx-background-color: #AF979E;" text="Zwiększ bieg" textFill="WHITE">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Button>
-                                <Button fx:id="gearDownButton" layoutX="117.0" layoutY="132.0" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="23.0" prefWidth="90.0" style="-fx-background-color: #AF979E;" text="Zmniejsz bieg" textFill="WHITE">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Button>
-                                <TextField fx:id="gearboxNameTextField" editable="false" layoutX="47.0" layoutY="4.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                                <TextField fx:id="gearboxPriceTextField" editable="false" layoutX="47.0" layoutY="36.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="160.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                                <TextField fx:id="gearboxWeightTextField" editable="false" layoutX="47.0" layoutY="68.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                                <TextField fx:id="gearTextField" editable="false" layoutX="47.0" layoutY="100.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="160.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                            </children>
-                        </AnchorPane>
-                    </content>
-                    <font>
-                        <Font name="Calibri Bold" size="14.0" />
-                    </font>
-                </TitledPane>
-                <TitledPane alignment="CENTER" collapsible="false" prefHeight="190.0" prefWidth="222.0" style="-fx-border-color: #000000; -fx-background-color: #F4ACB7;" text="Silnik" textFill="#45353a">
-                    <content>
-                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="164.0" prefWidth="221.0" style="-fx-background-color: F2EBFB;">
-                            <children>
-                                <Label layoutX="7.0" layoutY="8.0" text="Nazwa" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Label layoutX="7.0" layoutY="40.0" text="Cena" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Label layoutX="7.0" layoutY="72.0" text="Waga" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Label layoutX="7.0" layoutY="104.0" text="Obroty" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Button fx:id="gasUpButton" layoutX="7.0" layoutY="132.0" mnemonicParsing="false" prefHeight="23.0" prefWidth="90.0" style="-fx-background-color: #AF979E;" text="Dodaj gazu" textFill="WHITE">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Button>
-                                <Button fx:id="gasDownButton" layoutX="117.0" layoutY="132.0" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="23.0" prefWidth="90.0" style="-fx-background-color: #AF979E;" text="Ujmij gazu" textFill="WHITE">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Button>
-                                <TextField fx:id="engineNameTextField" editable="false" layoutX="47.0" layoutY="4.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                                <TextField fx:id="enginePriceTextField" editable="false" layoutX="47.0" layoutY="36.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="160.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                                <TextField fx:id="engineWeightTextField" editable="false" layoutX="48.0" layoutY="68.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                                <TextField fx:id="engineSpeedTextField" editable="false" layoutX="47.0" layoutY="100.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="160.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                            </children>
-                        </AnchorPane>
-                    </content>
-                    <font>
-                        <Font name="Calibri Bold" size="14.0" />
-                    </font>
-                </TitledPane>
-                <TitledPane alignment="CENTER" collapsible="false" prefHeight="190.0" prefWidth="222.0" style="-fx-border-color: #000000; -fx-background-color: #F4ACB7;" text="Sprzęgło" textFill="#45353a">
-                    <content>
-                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="164.0" prefWidth="221.0" style="-fx-background-color: F2EBFB;">
-                            <children>
-                                <Label layoutX="7.0" layoutY="8.0" text="Nazwa" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Label layoutX="7.0" layoutY="40.0" text="Cena" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Label layoutX="7.0" layoutY="72.0" text="Waga" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Label layoutX="7.0" layoutY="104.0" text="Stan" textFill="#45353a">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Label>
-                                <Button fx:id="clutchDownButton" layoutX="7.0" layoutY="132.0" mnemonicParsing="false" prefHeight="23.0" prefWidth="90.0" style="-fx-background-color: #AF979E;" text="Naciśnij" textFill="WHITE">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Button>
-                                <Button fx:id="clutchUpButton" layoutX="117.0" layoutY="132.0" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="23.0" prefWidth="90.0" style="-fx-background-color: #AF979E;" text="Zwolnij" textFill="WHITE">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font>
-                                </Button>
-                                <TextField fx:id="clutchNameTextField" editable="false" layoutX="47.0" layoutY="4.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                                <TextField fx:id="clutchPriceTextField" editable="false" layoutX="47.0" layoutY="36.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="160.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                                <TextField fx:id="clutchWeightTextField" editable="false" layoutX="47.0" layoutY="68.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                                <TextField fx:id="clutchStateTextField" editable="false" layoutX="47.0" layoutY="100.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="160.0">
-                                    <font>
-                                        <Font name="Calibri" size="12.0" />
-                                    </font></TextField>
-                            </children>
-                        </AnchorPane>
-                    </content>
-                    <font>
-                        <Font name="Calibri Bold" size="14.0" />
-                    </font>
-                </TitledPane>
-            </children>
+        <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="762.0"
+              prefWidth="222.0" BorderPane.alignment="CENTER">
+            <TitledPane alignment="CENTER" collapsible="false" prefHeight="190.0" prefWidth="222.0"
+                        style="-fx-border-color: #000000; -fx-background-color: #F4ACB7;"
+                        text="Samochód" textFill="#45353a">
+                <font>
+                    <Font name="Calibri Bold" size="14.0"/>
+                </font>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="161.0" prefWidth="221.0"
+                            style="-fx-background-color: F2EBFB;">
+                    <Label layoutX="7.0" layoutY="8.0" text="Model" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="13.0"/>
+                        </font>
+                    </Label>
+                    <Label layoutX="7.0" layoutY="40.0" text="Numer Rejestracyjny" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Label layoutX="7.0" layoutY="72.0" text="Waga" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Label layoutX="7.0" layoutY="104.0" text="Prędkość" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Button fx:id="startButton" onAction="#onStartButton" layoutX="7.0" layoutY="132.0" mnemonicParsing="false"
+                            prefHeight="23.0" prefWidth="53.0" style="-fx-background-color: #AF979E;"
+                            text="Włącz" textFill="WHITE">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Button>
+                    <Button fx:id="stopButton" onAction="#onStopButton" layoutX="80.5" layoutY="132.0" mnemonicParsing="false"
+                            prefHeight="23.0" prefWidth="53.0" style="-fx-background-color: #AF979E;"
+                            text="Wyłącz" textFill="WHITE">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Button>
+                    <Button fx:id="Button" onAction="#onButton" layoutX="154.0" layoutY="132.0" mnemonicParsing="false"
+                            prefHeight="23.0" prefWidth="53.0" style="-fx-background-color: #AF979E;"
+                            text="Button" textFill="WHITE">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Button>
+                    <TextField fx:id="carModelTextField" editable="false" layoutX="47.0" layoutY="4.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                    <TextField fx:id="numberTextField" editable="false" layoutX="123.0" layoutY="36.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="25.0" prefWidth="83.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                    <TextField fx:id="carWeightTextField" editable="false" layoutX="47.0" layoutY="68.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                    <TextField fx:id="speedTextField" editable="false" layoutX="59.0" layoutY="98.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="26.0" prefWidth="148.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                </AnchorPane>
+            </TitledPane>
+            <TitledPane alignment="CENTER" collapsible="false" prefHeight="190.0" prefWidth="222.0"
+                        style="-fx-border-color: #000000; -fx-background-color: #F4ACB7;" text="Skrzynia biegów"
+                        textFill="#45353a">
+                <font>
+                    <Font name="Calibri Bold" size="14.0"/>
+                </font>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="164.0" prefWidth="221.0"
+                            style="-fx-background-color: F2EBFB;">
+                    <Label layoutX="7.0" layoutY="8.0" text="Nazwa" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Label layoutX="7.0" layoutY="40.0" text="Cena" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Label layoutX="7.0" layoutY="72.0" text="Waga" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Label layoutX="7.0" layoutY="104.0" text="Bieg" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Button fx:id="gearUpButton" onAction="#onGearUpButton" layoutX="7.0" layoutY="132.0" mnemonicParsing="false"
+                            prefHeight="23.0" prefWidth="90.0" style="-fx-background-color: #AF979E;"
+                            text="Zwiększ bieg" textFill="WHITE">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Button>
+                    <Button fx:id="gearDownButton" onAction="#onGearDownButton" layoutX="117.0" layoutY="132.0" minHeight="-Infinity"
+                            minWidth="-Infinity" mnemonicParsing="false" prefHeight="23.0" prefWidth="90.0"
+                            style="-fx-background-color: #AF979E;" text="Zmniejsz bieg" textFill="WHITE">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Button>
+                    <TextField fx:id="gearboxNameTextField" editable="false" layoutX="47.0" layoutY="4.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                    <TextField fx:id="gearboxPriceTextField" editable="false" layoutX="47.0" layoutY="36.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="26.0" prefWidth="160.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                    <TextField fx:id="gearboxWeightTextField" editable="false" layoutX="47.0" layoutY="68.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                    <TextField fx:id="gearTextField" editable="false" layoutX="47.0" layoutY="100.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="26.0" prefWidth="160.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                </AnchorPane>
+            </TitledPane>
+            <TitledPane alignment="CENTER" collapsible="false" prefHeight="190.0" prefWidth="222.0"
+                        style="-fx-border-color: #000000; -fx-background-color: #F4ACB7;" text="Silnik"
+                        textFill="#45353a">
+                <font>
+                    <Font name="Calibri Bold" size="14.0"/>
+                </font>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="164.0" prefWidth="221.0"
+                            style="-fx-background-color: F2EBFB;">
+                    <Label layoutX="7.0" layoutY="8.0" text="Nazwa" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Label layoutX="7.0" layoutY="40.0" text="Cena" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Label layoutX="7.0" layoutY="72.0" text="Waga" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Label layoutX="7.0" layoutY="104.0" text="Obroty" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Button fx:id="gasUpButton" onAction="#onGasUpButton" layoutX="7.0" layoutY="132.0" mnemonicParsing="false"
+                            prefHeight="23.0" prefWidth="90.0" style="-fx-background-color: #AF979E;"
+                            text="Dodaj gazu" textFill="WHITE">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Button>
+                    <Button fx:id="gasDownButton" onAction="#onGasDownButton" layoutX="117.0" layoutY="132.0" minHeight="-Infinity"
+                            minWidth="-Infinity" mnemonicParsing="false" prefHeight="23.0" prefWidth="90.0"
+                            style="-fx-background-color: #AF979E;" text="Ujmij gazu" textFill="WHITE">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Button>
+                    <TextField fx:id="engineNameTextField" editable="false" layoutX="47.0" layoutY="4.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                    <TextField fx:id="enginePriceTextField" editable="false" layoutX="47.0" layoutY="36.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="26.0" prefWidth="160.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                    <TextField fx:id="engineWeightTextField" editable="false" layoutX="48.0" layoutY="68.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                    <TextField fx:id="rpmTextField" editable="false" layoutX="47.0" layoutY="100.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="26.0" prefWidth="160.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                </AnchorPane>
+            </TitledPane>
+            <TitledPane alignment="CENTER" collapsible="false" prefHeight="190.0" prefWidth="222.0"
+                        style="-fx-border-color: #000000; -fx-background-color: #F4ACB7;" text="Sprzęgło"
+                        textFill="#45353a">
+                <font>
+                    <Font name="Calibri Bold" size="14.0"/>
+                </font>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="164.0" prefWidth="221.0"
+                            style="-fx-background-color: F2EBFB;">
+                    <Label layoutX="7.0" layoutY="8.0" text="Nazwa" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Label layoutX="7.0" layoutY="40.0" text="Cena" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Label layoutX="7.0" layoutY="72.0" text="Waga" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Label layoutX="7.0" layoutY="104.0" text="Stan" textFill="#45353a">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Label>
+                    <Button fx:id="clutchDownButton" onAction="#onClutchDownButton" layoutX="7.0" layoutY="132.0" mnemonicParsing="false"
+                            prefHeight="23.0" prefWidth="90.0" style="-fx-background-color: #AF979E;"
+                            text="Naciśnij" textFill="WHITE">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Button>
+                    <Button fx:id="clutchUpButton" onAction="#onClutchUpButton" layoutX="117.0" layoutY="132.0" minHeight="-Infinity"
+                            minWidth="-Infinity" mnemonicParsing="false" prefHeight="23.0" prefWidth="90.0"
+                            style="-fx-background-color: #AF979E;" text="Zwolnij" textFill="WHITE">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </Button>
+                    <TextField fx:id="clutchNameTextField" editable="false" layoutX="47.0" layoutY="4.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                    <TextField fx:id="clutchPriceTextField" editable="false" layoutX="47.0" layoutY="36.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="26.0" prefWidth="160.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                    <TextField fx:id="clutchWeightTextField" editable="false" layoutX="47.0" layoutY="68.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="25.0" prefWidth="160.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                    <TextField fx:id="clutchStateTextField" editable="false" layoutX="47.0" layoutY="100.0"
+                               maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
+                               minWidth="-Infinity" prefHeight="26.0" prefWidth="160.0">
+                        <font>
+                            <Font name="Calibri" size="12.0"/>
+                        </font>
+                    </TextField>
+                </AnchorPane>
+            </TitledPane>
         </VBox>
     </left>
     <center>
-        <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="762.0" prefWidth="859.0" BorderPane.alignment="CENTER">
-            <children>
-                <ImageView fitHeight="66.0" fitWidth="118.0" layoutX="11.0" layoutY="50.0" nodeOrientation="RIGHT_TO_LEFT" pickOnBounds="true" preserveRatio="true">
-                    <image>
-                        <Image url="@car.png" />
-                    </image>
-                </ImageView>
-                <Label layoutX="10.0" layoutY="14.0" prefHeight="28.0" prefWidth="120.0" text="Samochód:" textFill="#45353a">
-                    <font>
-                        <Font name="Calibri" size="24.0" />
-                    </font>
-                </Label>
-                <ComboBox fx:id="carSelectorCombo" layoutX="123.0" layoutY="12.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="30.0" prefWidth="170.0" promptText="..." style="-fx-background-color: white;" />
-                <Button fx:id="addNewButton" layoutX="300.0" layoutY="13.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="91.0" style="-fx-background-color: #AF979E;" text="Dodaj nowy" textFill="WHITE">
-                    <font>
-                        <Font name="Calibri" size="14.0" />
-                    </font>
-                </Button>
-                <Button fx:id="removeButton" layoutX="397.0" layoutY="13.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="53.0" style="-fx-background-color: #AF979E;" text="Usuń" textFill="WHITE">
-                    <font>
-                        <Font name="Calibri" size="14.0" />
-                    </font>
-                </Button>
-            </children>
+        <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="762.0"
+              prefWidth="859.0" BorderPane.alignment="CENTER">
+            <ImageView fx:id="carView" fitHeight="66.0" fitWidth="118.0" layoutX="11.0" layoutY="50.0" nodeOrientation="RIGHT_TO_LEFT"
+                       pickOnBounds="true" preserveRatio="true">
+                <Image url="@car.png"/>
+            </ImageView>
+            <Label layoutX="10.0" layoutY="14.0" prefHeight="28.0" prefWidth="120.0" text="Samochód:"
+                   textFill="#45353a">
+                <font>
+                    <Font name="Calibri" size="24.0"/>
+                </font>
+            </Label>
+            <ComboBox fx:id="carComboBox" layoutX="123.0" layoutY="12.0" maxHeight="-Infinity" maxWidth="-Infinity"
+                      minHeight="-Infinity" minWidth="-Infinity" prefHeight="30.0" prefWidth="170.0" promptText="..."
+                      style="-fx-background-color: white;"/>
+            <Button fx:id="addNewButton" onAction="#onAddNewButton" layoutX="300.0" layoutY="13.0" mnemonicParsing="false" prefHeight="30.0"
+                    prefWidth="91.0" style="-fx-background-color: #AF979E;" text="Dodaj nowy" textFill="WHITE">
+                <font>
+                    <Font name="Calibri" size="14.0"/>
+                </font>
+            </Button>
+            <Button fx:id="removeButton" onAction="#onRemoveButton" layoutX="397.0" layoutY="13.0" mnemonicParsing="false" prefHeight="30.0"
+                    prefWidth="53.0" style="-fx-background-color: #AF979E;" text="Usuń" textFill="WHITE">
+                <font>
+                    <Font name="Calibri" size="14.0"/>
+                </font>
+            </Button>
         </Pane>
     </center>
 </BorderPane>

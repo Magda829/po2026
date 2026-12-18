@@ -5,6 +5,9 @@ public class Samochod {
     protected String nrRejst;
     protected String model;
     protected int maxV;
+    protected int predkosc;
+    protected int A = 100;
+    protected int waga;
 
     Silnik silnik = new Silnik(8000);
     SkrzyniaBiegow skrzynia = new SkrzyniaBiegow();
@@ -19,7 +22,7 @@ public class Samochod {
         this("", "", iloscBiegow);
     }
 
-    public Samochod(String nrRejst, String model, int iloscBiegow) throws Exception {
+    public Samochod(String model, String nrRejst, int iloscBiegow) throws Exception {
         this.model = model;
         this.nrRejst = nrRejst;
         silnik = new Silnik();
@@ -37,12 +40,38 @@ public class Samochod {
         skrzynia.aktualnyBieg = 0;
     }
 
+    public int getWaga() {
+        return this.waga;
+    }
+
+    public String getModel() {
+        return this.model;
+    }
+
+    public String getNumber() {
+        return this.nrRejst;
+    }
+
+    public int getAktPredkosc() {
+        predkosc = A * skrzynia.aktualnyBieg * getSilnik().obroty;
+        return predkosc;
+    }
+
     public SkrzyniaBiegow getSkrzynia() {
         return this.skrzynia;
     }
 
     public Silnik getSilnik() {
         return this.silnik;
+    }
+
+    public Pozycja getPozycja() {
+        return this.pozycja;
+    }
+
+    @Override
+    public String toString() {
+        return getModel() + " " + getNumber();
     }
 
     public static void main(String[] args) {
