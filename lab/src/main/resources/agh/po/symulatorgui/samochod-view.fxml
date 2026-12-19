@@ -328,7 +328,7 @@
                     <Font name="Calibri" size="24.0"/>
                 </font>
             </Label>
-            <ComboBox fx:id="carComboBox" layoutX="123.0" layoutY="12.0" maxHeight="-Infinity" maxWidth="-Infinity"
+            <ComboBox fx:id="carComboBox" onAction="#onCarComboBox" layoutX="123.0" layoutY="12.0" maxHeight="-Infinity" maxWidth="-Infinity"
                       minHeight="-Infinity" minWidth="-Infinity" prefHeight="30.0" prefWidth="170.0" promptText="..."
                       style="-fx-background-color: white;"/>
             <Button fx:id="addNewButton" onAction="#onAddNewButton" layoutX="300.0" layoutY="13.0" mnemonicParsing="false" prefHeight="30.0"

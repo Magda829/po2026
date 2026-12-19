@@ -110,37 +110,19 @@ public class SamochodController {
 
     public void onButton() {}
 
+    public void onCarComboBox() {
+        carComboBox.setOnAction(event -> {
+            samochod = (Samochod) carComboBox.getSelectionModel().getSelectedItem();
+            refresh();
+        });
+    }
+
     private void pokazBlad(String wiadomosc) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Błąd");
         alert.setHeaderText(null);
         alert.setContentText(wiadomosc);
         alert.showAndWait();
-    }
-
-    private void refresh() {
-        carModelTextField.setText(samochod.getModel());
-        numberTextField.setText(samochod.getNumber());
-        carWeightTextField.setText(String.valueOf(samochod.getWaga()));
-        speedTextField.setText(String.valueOf(samochod.getAktPredkosc()));
-
-        engineNameTextField.setText(String.valueOf(samochod.getSilnik().getNazwa()));
-        enginePriceTextField.setText(String.valueOf(samochod.getSilnik().getCena()));
-        engineWeightTextField.setText(String.valueOf(samochod.getSilnik().getWaga()));
-        //engineNameTextField.setText(String.valueOf(samochod.getSilnik().getNazwa()));
-
-        gearboxNameTextField.setText(String.valueOf(samochod.getSkrzynia().getNazwa()));
-        gearboxPriceTextField.setText(String.valueOf(samochod.getSkrzynia().getCena()));
-        gearboxWeightTextField.setText(String.valueOf(samochod.getSkrzynia().getWaga()));
-        gearTextField.setText(String.valueOf(samochod.getSkrzynia().getAktBieg()));
-
-        clutchNameTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getNazwa()));
-        clutchPriceTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getCena()));
-        clutchWeightTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getWaga()));
-        clutchStateTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getStanSprzegla()));
-
-        carView.setTranslateX(samochod.getPozycja().getX());
-        carView.setTranslateY(samochod.getPozycja().getY());
     }
 
     public void initialize() {
@@ -158,11 +140,45 @@ public class SamochodController {
         } catch(Exception e) {
             pokazBlad(e.getMessage());
         }
+        try {
+            samochody.add(new Samochod("BMW", "TJE 676767", 6));
+        } catch(Exception e) {
+            pokazBlad(e.getMessage());
+        }
+        try {
+            samochody.add(new Samochod("Ford", "TK 78942", 6));
+        } catch(Exception e) {
+            pokazBlad(e.getMessage());
+        }
         carComboBox.setItems(samochody);
         carComboBox.getSelectionModel().selectFirst();
         samochod = (Samochod) carComboBox.getSelectionModel().getSelectedItem();
         refresh();
+
     }
 
+    private void refresh() {
+        carModelTextField.setText(samochod.getModel());
+        numberTextField.setText(samochod.getNumber());
+        carWeightTextField.setText(String.valueOf(samochod.getWaga()));
+        speedTextField.setText(String.valueOf(samochod.getAktPredkosc()));
+
+        engineNameTextField.setText(String.valueOf(samochod.getSilnik().getNazwa()));
+        enginePriceTextField.setText(String.valueOf(samochod.getSilnik().getCena()));
+        engineWeightTextField.setText(String.valueOf(samochod.getSilnik().getWaga()));
+        rpmTextField.setText(String.valueOf(samochod.getSilnik().getObroty()));
+
+        gearboxNameTextField.setText(String.valueOf(samochod.getSkrzynia().getNazwa()));
+        gearboxPriceTextField.setText(String.valueOf(samochod.getSkrzynia().getCena()));
+        gearboxWeightTextField.setText(String.valueOf(samochod.getSkrzynia().getWaga()));
+        gearTextField.setText(String.valueOf(samochod.getSkrzynia().getAktBieg()));
+
+        clutchNameTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getNazwa()));
+        clutchPriceTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getCena()));
+        clutchWeightTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getWaga()));
+        clutchStateTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getStanSprzegla()));
+        carView.setTranslateX(samochod.getPozycja().getX());
+        carView.setTranslateY(samochod.getPozycja().getY());
+    }
 
 }
