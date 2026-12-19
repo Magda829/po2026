@@ -42,7 +42,7 @@ public class SamochodController {
     public Button addNewButton;
     public Button removeButton;
     public ImageView carView;
-    private int obroty_zmiana = 500;
+    private int obroty_zmiana = 100;
     private final ObservableList<Samochod> samochody = FXCollections.observableArrayList();
     private Samochod samochod;
     private SkrzyniaBiegow skrzynia;
@@ -57,6 +57,7 @@ public class SamochodController {
     public void onStopButton() {
         samochod.wylacz();
         System.out.println("Samochod wylaczony");
+        refresh();
     }
     public void onGasDownButton() {
         try {
@@ -78,6 +79,7 @@ public class SamochodController {
 
     public void onAddNewButton() {
         System.out.println("Dodaj nowy samochod");
+        refresh();
     }
 
     public void onRemoveButton() {

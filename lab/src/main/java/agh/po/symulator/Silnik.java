@@ -3,10 +3,11 @@ package agh.po.symulator;
 public class Silnik extends Komponent {
     protected int maxObroty;
     protected int obroty;
+    protected boolean stanSilnika;
 
     public Silnik() {
         super();
-        maxObroty = 8000;
+        maxObroty = 5000;
     }
 
     public Silnik(int maxObroty) throws IllegalAccessException {
@@ -18,18 +19,20 @@ public class Silnik extends Komponent {
     }
 
     public void uruchom() {
-        obroty = 1000;
+        obroty = 800;
+        stanSilnika = true;
     }
 
     public void zatrzymaj() {
         obroty = 0;
+        stanSilnika = false;
     }
 
     public int getObroty() {
         return obroty;
     }
 
-    public void zwiekszObroty(int przyrost) throws Exception {
+    public void zwiekszObroty(int przyrost) throws IllegalAccessException {
         sprawdzObroty(przyrost);
         int delta = obroty + przyrost;
         if (delta > maxObroty) {
@@ -41,7 +44,9 @@ public class Silnik extends Komponent {
     public void zmniejszObroty(int spadek) throws IllegalAccessException {
         sprawdzObroty(spadek);
         int delta = obroty - spadek;
-        if (delta < 0) {
+        if (stanSilnika == true && obroty == 800) {
+            delta = 800;
+        } else if (delta < 0) {
             delta = 0;
         }
         obroty = delta;
