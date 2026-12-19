@@ -5,8 +5,8 @@ public class Samochod {
     protected String nrRejst;
     protected String model;
     protected int maxV;
-    protected int predkosc;
-    protected int A = 100;
+    protected double predkosc;
+    protected double A = 0.01;
     protected int waga;
 
     Silnik silnik = new Silnik(8000);
@@ -52,7 +52,7 @@ public class Samochod {
         return this.nrRejst;
     }
 
-    public int getAktPredkosc() {
+    public double getAktPredkosc() {
         predkosc = A * skrzynia.aktualnyBieg * getSilnik().obroty;
         return predkosc;
     }

@@ -29,7 +29,7 @@ public class Silnik extends Komponent {
         return obroty;
     }
 
-    public void zwiekszObroty(int przyrost) throws IllegalAccessException {
+    public void zwiekszObroty(int przyrost) throws Exception {
         sprawdzObroty(przyrost);
         int delta = obroty + przyrost;
         if (delta > maxObroty) {

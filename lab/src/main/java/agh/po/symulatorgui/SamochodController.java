@@ -58,7 +58,7 @@ public class SamochodController {
         samochod.wylacz();
         System.out.println("Samochod wylaczony");
     }
-    public void onGasUpButton() {
+    public void onGasDownButton() {
         try {
             samochod.getSilnik().zmniejszObroty(obroty_zmiana);
             refresh();
@@ -67,7 +67,7 @@ public class SamochodController {
         }
     }
 
-    public void onGasDownButton() {
+    public void onGasUpButton() {
         try {
             samochod.getSilnik().zwiekszObroty(obroty_zmiana);
             refresh();
@@ -76,9 +76,19 @@ public class SamochodController {
         }
     }
 
-    public void onAddNewButton() {}
+    public void onAddNewButton() {
+        System.out.println("Dodaj nowy samochod");
+    }
 
-    public void onRemoveButton() {}
+    public void onRemoveButton() {
+        try {
+            samochody.remove(samochod);
+            carComboBox.getSelectionModel().selectNext();
+            refresh();
+        } catch (Exception e) {
+            clear();
+        }
+    }
 
     public void onGearUpButton() {
         try {
@@ -158,6 +168,8 @@ public class SamochodController {
     }
 
     private void refresh() {
+        carView.setTranslateX(samochod.getPozycja().getX());
+        carView.setTranslateY(samochod.getPozycja().getY());
         carModelTextField.setText(samochod.getModel());
         numberTextField.setText(samochod.getNumber());
         carWeightTextField.setText(String.valueOf(samochod.getWaga()));
@@ -177,8 +189,28 @@ public class SamochodController {
         clutchPriceTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getCena()));
         clutchWeightTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getWaga()));
         clutchStateTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getStanSprzegla()));
-        carView.setTranslateX(samochod.getPozycja().getX());
-        carView.setTranslateY(samochod.getPozycja().getY());
+    }
+
+    private void clear() {
+        carModelTextField.clear();
+        numberTextField.clear();
+        carWeightTextField.clear();
+        speedTextField.clear();
+
+        engineNameTextField.clear();
+        enginePriceTextField.clear();
+        engineWeightTextField.clear();
+        rpmTextField.clear();
+
+        gearboxNameTextField.clear();
+        gearboxPriceTextField.clear();
+        gearboxWeightTextField.clear();
+        gearTextField.clear();
+
+        clutchNameTextField.clear();
+        clutchPriceTextField.clear();
+        clutchWeightTextField.clear();
+        clutchStateTextField.clear();
     }
 
 }
