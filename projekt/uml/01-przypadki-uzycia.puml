@@ -1,0 +1,91 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam nodesep 16
+skinparam ranksep 45
+
+skinparam actor {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #1E293B
+}
+
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #94A3B8
+}
+
+skinparam arrow {
+  Color #475569
+  FontColor #334155
+}
+
+actor "Klient" as Client
+actor "Doradca klienta\n(Kasjer)" as Staff
+actor "Menedżer" as Manager
+actor "Zegar" as Clock
+
+rectangle "System Zarządzania Programem Lojalnościowym" {
+
+  package "Konto, punkty i poziomy" {
+    usecase "Przeglądaj saldo, exp,\npoziom i historię" as UC_StatusHistory
+    usecase "Zaktualizuj poziom\n(na podstawie exp)" as UC_UpdateTier
+    usecase "Zastosuj mnożnik poziomu\ni stały rabat" as UC_TierBenefits
+  }
+
+  package "Naliczanie punktów i misje" {
+    usecase "Nalicz punkty za zakup" as UC_EarnPurchase
+    usecase "Realizuj misję\n(zakupy, newsletter, ankieta,\npolecenie, urodziny)" as UC_Mission
+    usecase "Zarejestruj / zatwierdź\naktywność klienta" as UC_StaffActivity
+  }
+
+  package "Wygasanie punktów (FIFO)" {
+    usecase "Sprawdź punkty wkrótce\nwygaśnięte (np. za 20 dni)" as UC_CheckExpiring
+    usecase "Wygaszaj przeterminowane\npartie punktów" as UC_ExpirePoints
+  }
+
+  package "Nagrody i wymiany" {
+    usecase "Przeglądaj dostępne nagrody\ndla poziomu" as UC_BrowseRewards
+    usecase "Wymień punkty na nagrodę\n(rzeczową lub kod rabatowy)" as UC_RedeemReward
+    usecase "Zwróć nagrodę i odzyskaj\npunkty oraz exp" as UC_ReturnReward
+  }
+
+  package "Administracja i dane" {
+    usecase "Zarządzaj kampaniami,\nmisjami i nagrodami" as UC_ManageCatalogMissions
+    usecase "Zarządzaj poziomami,\nważnością punktów i zegarem" as UC_ManageRulesClock
+    usecase "Zapisz / wczytaj stan\naplikacji" as UC_SaveLoad
+  }
+
+  UC_EarnPurchase ..> UC_TierBenefits : <<include>>
+  UC_EarnPurchase ..> UC_UpdateTier : <<include>>
+  UC_Mission ..> UC_UpdateTier : <<include>>
+  UC_StaffActivity ..> UC_EarnPurchase : <<extend>>
+  UC_StaffActivity ..> UC_Mission : <<extend>>
+  UC_RedeemReward ..> UC_BrowseRewards : <<include>>
+}
+
+Client --> UC_StatusHistory
+Client --> UC_EarnPurchase
+Client --> UC_Mission
+Client --> UC_CheckExpiring
+Client --> UC_BrowseRewards
+Client --> UC_RedeemReward
+
+Staff --> UC_StatusHistory
+Staff --> UC_StaffActivity
+Staff --> UC_RedeemReward
+Staff --> UC_ReturnReward
+
+Manager --> UC_ManageCatalogMissions
+Manager --> UC_ManageRulesClock
+Manager --> UC_SaveLoad
+
+Clock --> UC_ExpirePoints
+Clock --> UC_CheckExpiring
+Clock --> UC_Mission
+@enduml
