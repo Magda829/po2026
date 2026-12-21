@@ -43,6 +43,7 @@ public class SamochodController implements SamochodListener {
     public Button removeButton;
     public ImageView carView;
     public Pane mapPane;
+    public TextField StanSamochoduTextField;
     private int obroty_zmiana = 100;
     private final ObservableList<Samochod> samochody = FXCollections.observableArrayList();
     private Samochod samochod;
@@ -52,14 +53,12 @@ public class SamochodController implements SamochodListener {
     public void onStartButton() {
         if (!samochod.getSilnik().getStan()) {
             samochod.wlacz();
-            System.out.println("Samochod wlaczony");
         }
     }
 
     public void onStopButton() {
         if (samochod.getSilnik().getStan()) {
             samochod.wylacz();
-            System.out.println("Samochod wylaczony");
         }
     }
     public void onGasDownButton() {
@@ -192,6 +191,8 @@ public class SamochodController implements SamochodListener {
         clutchPriceTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getCena()));
         clutchWeightTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getWaga()));
         clutchStateTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getStanSprzegla()));
+
+        StanSamochoduTextField.setText(samochod.getSilnik().czyWlaczony());
     }
 
     private void clear() {

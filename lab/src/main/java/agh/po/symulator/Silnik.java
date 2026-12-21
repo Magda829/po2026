@@ -4,6 +4,7 @@ public class Silnik extends Komponent {
     protected int maxObroty;
     protected int obroty;
     protected boolean stanSilnika;
+    protected String stan;
 
     public Silnik() {
         super();
@@ -60,6 +61,15 @@ public class Silnik extends Komponent {
 
     public boolean getStan() {
         return stanSilnika;
+    }
+
+    public String czyWlaczony() {
+        if (getStan()) {
+            stan = "Włączony";
+        } else {
+            stan = "Wyłączony";
+        }
+        return stan;
     }
 }
 
