@@ -114,8 +114,6 @@ public class SamochodController implements SamochodListener {
         samochod.wcisnij();
     }
 
-    public void onButton() {}
-
     public void onCarComboBox() {
         carComboBox.setOnAction(event -> {
             samochod = (Samochod) carComboBox.getSelectionModel().getSelectedItem();
