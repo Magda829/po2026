@@ -57,5 +57,9 @@ public class Silnik extends Komponent {
             throw new IllegalAccessException("Musi byc dodatnia");
         }
     }
+
+    public boolean getStan() {
+        return stanSilnika;
+    }
 }
 

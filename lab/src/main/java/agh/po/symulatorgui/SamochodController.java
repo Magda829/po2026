@@ -1,7 +1,6 @@
 package agh.po.symulatorgui;
-import agh.po.symulator.Samochod;
-import agh.po.symulator.SkrzyniaBiegow;
-import agh.po.symulator.Sprzeglo;
+import agh.po.symulator.*;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.Alert;
@@ -10,8 +9,9 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
 
-public class SamochodController {
+public class SamochodController implements SamochodListener {
 
     public Button startButton;
     public Button stopButton;
@@ -42,6 +42,7 @@ public class SamochodController {
     public Button addNewButton;
     public Button removeButton;
     public ImageView carView;
+    public Pane mapPane;
     private int obroty_zmiana = 100;
     private final ObservableList<Samochod> samochody = FXCollections.observableArrayList();
     private Samochod samochod;
@@ -49,20 +50,21 @@ public class SamochodController {
     private Sprzeglo sprzeglo;
 
     public void onStartButton() {
-        samochod.wlacz();
-        System.out.println("Samochod wlaczony");
-        refresh();
+        if (!samochod.getSilnik().getStan()) {
+            samochod.wlacz();
+            System.out.println("Samochod wlaczony");
+        }
     }
 
     public void onStopButton() {
-        samochod.wylacz();
-        System.out.println("Samochod wylaczony");
-        refresh();
+        if (samochod.getSilnik().getStan()) {
+            samochod.wylacz();
+            System.out.println("Samochod wylaczony");
+        }
     }
     public void onGasDownButton() {
         try {
-            samochod.getSilnik().zmniejszObroty(obroty_zmiana);
-            refresh();
+            samochod.zmniejszObroty(obroty_zmiana);
         } catch(Exception e) {
             pokazBlad(e.getMessage());
         }
@@ -70,8 +72,7 @@ public class SamochodController {
 
     public void onGasUpButton() {
         try {
-            samochod.getSilnik().zwiekszObroty(obroty_zmiana);
-            refresh();
+            samochod.zwiekszObroty(obroty_zmiana);
         } catch(Exception e) {
             pokazBlad(e.getMessage());
         }
@@ -79,14 +80,12 @@ public class SamochodController {
 
     public void onAddNewButton() {
         System.out.println("Dodaj nowy samochod");
-        refresh();
     }
 
     public void onRemoveButton() {
         try {
             samochody.remove(samochod);
             carComboBox.getSelectionModel().selectNext();
-            refresh();
         } catch (Exception e) {
             clear();
         }
@@ -94,8 +93,7 @@ public class SamochodController {
 
     public void onGearUpButton() {
         try {
-            samochod.getSkrzynia().zwiekszBieg();
-            refresh();
+            samochod.zwiekszBieg();
         } catch(Exception e) {
             pokazBlad(e.getMessage());
         }
@@ -103,21 +101,18 @@ public class SamochodController {
 
     public void onGearDownButton() {
         try {
-            samochod.getSkrzynia().zmniejszBieg();
-            refresh();
+            samochod.zmniejszBieg();
         } catch(Exception e) {
             pokazBlad(e.getMessage());
         }
     }
 
     public void onClutchUpButton() {
-        samochod.getSkrzynia().getSprzeglo().zwolnij();
-        refresh();
+        samochod.zwolnij();
     }
 
     public void onClutchDownButton() {
-        samochod.getSkrzynia().getSprzeglo().wcisnij();
-        refresh();
+        samochod.wcisnij();
     }
 
     public void onButton() {}
@@ -125,7 +120,6 @@ public class SamochodController {
     public void onCarComboBox() {
         carComboBox.setOnAction(event -> {
             samochod = (Samochod) carComboBox.getSelectionModel().getSelectedItem();
-            refresh();
         });
     }
 
@@ -166,6 +160,13 @@ public class SamochodController {
         carComboBox.getSelectionModel().selectFirst();
         samochod = (Samochod) carComboBox.getSelectionModel().getSelectedItem();
         refresh();
+        carComboBox.setOnAction(event -> ustawAktywny((Samochod) carComboBox.getSelectionModel().getSelectedItem()));
+        carComboBox.getSelectionModel().selectFirst();
+        ustawAktywny((Samochod) carComboBox.getSelectionModel().getSelectedItem());
+        mapPane.setOnMouseClicked(event -> {
+            Pozycja cel = new Pozycja(event.getX(), event.getY());
+            samochod.jedzDo(cel);
+        });
 
     }
 
@@ -213,6 +214,18 @@ public class SamochodController {
         clutchPriceTextField.clear();
         clutchWeightTextField.clear();
         clutchStateTextField.clear();
+    }
+
+    private void ustawAktywny(Samochod nowy) {
+        if (samochod != null) samochod.removeListener(this);
+        samochod = nowy;
+        if (samochod != null) samochod.addListener(this);
+        refresh();
+    }
+
+    @Override
+    public void update() {
+        Platform.runLater(() -> refresh());
     }
 
 }

@@ -26,7 +26,7 @@ public class Pozycja {
         return y;
     }
 
-    public void przemiesc(double dt, int V, Pozycja cel) {
+    public void przemiesc(double dt, double V, Pozycja cel) {
         double deltaX = cel.x - x;
         double deltaY = cel.y - y;
         double odleglosc = Math.sqrt(Math.pow(deltaX, 2) + Math.pow(deltaY, 2));
@@ -34,6 +34,15 @@ public class Pozycja {
             double dx = V * dt * deltaX / odleglosc;
             double dy = V * dt * deltaY / odleglosc;
             aktualizujPozycje(dx, dy);
+        }
+    }
+
+    public boolean rowna(double x, double y) {
+        boolean czyRowna;
+        if (x == getX() && y == getY()) {
+            return true;
+        } else {
+            return false;
         }
     }
 }

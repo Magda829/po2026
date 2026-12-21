@@ -11,7 +11,7 @@ public class SamochodApp extends Application {
         FXMLLoader loader = new
                 FXMLLoader(getClass().getResource("samochod-view.fxml"));
         stage.setTitle("Symulator samochodu");
-        stage.setScene(new Scene(loader.load(), 1080, 762));
+        stage.setScene(new Scene(loader.load(), 1080, 760));
         stage.show();
     }
     public static void main(String[] args) { launch(args); }
