@@ -1,0 +1,218 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+top to bottom direction
+
+enum NazwaPoziomu {
+  BRAZOWY
+  SREBRNY
+  ZLOTY
+}
+
+enum TypMisji {
+  ZAKUPY_MARKA
+  NEWSLETTER
+  ANKIETA
+  POLECENIE
+  URODZINY
+}
+
+class Zegar {
+  - aktCzas: LocalDateTime
+  + getTeraz(): LocalDateTime
+  + getDzis(): LocalDate
+  + ustawCzas(czas: LocalDateTime): void
+  + ustawDate(data: LocalDate): void
+  + przesunDni(dni: int): void
+}
+
+class MagazynDanych {
+  + zapisz(sciezka: String): void
+  + wczytaj(sciezka: String): void
+}
+
+abstract class Uzytkownik {
+  - id: Long
+  - login: String
+  - haslo: String
+  - aktywny: boolean
+  + getStatusAktywnosci(): boolean
+}
+
+class Klient {
+  - email: String
+  - nrTelefonu: String
+  - zapisDoNewslettera: boolean
+  - dataUrodzenia: LocalDate
+  - karta: KartaLojalnosciowa
+  + dolaczDoMisji(misja: Misja): void
+  + dostepneNagrody(katalog: KatalogNagrod): List<Nagroda>
+  + getHistoria(): List<OperacjaPunktowa>
+}
+
+class Kasjer {
+  + zarejestrujZakup(klient: Klient, paragon: Paragon): void
+  + wydajNagrode(klient: Klient, nagroda: Nagroda): Wymiana
+  + zwrotNagrody(klient: Klient, wymiana: Wymiana): void
+}
+
+class Menedzer {
+  + nowaKampania(nazwa: String, poczatek: LocalDate, koniec: LocalDate): Kampania
+  + nowaMisja(nazwa: String, typ: TypMisji, cel: int, marka: String, premiaPkt: int, premiaExp: int): Misja
+  + dodajNagrode(katalog: KatalogNagrod, nagroda: Nagroda): void
+  + wycofajNagrode(katalog: KatalogNagrod, nagroda: Nagroda): void
+  + ustawCzasSystemowy(zegar: Zegar, czas: LocalDateTime): void
+}
+
+class Kampania {
+  - nazwa: String
+  - poczatek: LocalDate
+  - koniec: LocalDate
+  + czyAktywna(dzis: LocalDate): boolean
+}
+
+class Misja {
+  - nazwa: String
+  - typ: TypMisji
+  - cel: int
+  - marka: String
+  - premiaPkt: int
+  - premiaExp: int
+  + czySpelniona(wynik: int): boolean
+}
+
+class PostepMisji {
+  - wynik: int
+  - ostatniaAkcja: LocalDate
+  - premiaPrzyznana: boolean
+  + zarejestrujAkcje(ilosc: int, dzis: LocalDate): void
+  + sprawdzIPrzyznaj(karta: KartaLojalnosciowa, dzis: LocalDate): boolean
+}
+
+class Paragon {
+  - numer: String
+  - data: LocalDate
+  - kwota: int
+  - sztukiWgMarki: Map<String, Integer>
+  + getLiczbaSztuk(marka: String): int
+}
+
+class Przelicznik {
+  - pktZaZl: double
+  - expZaZl: double
+  + obliczPkt(paragon: Paragon, poziom: Poziom): int
+  + obliczExp(paragon: Paragon): int
+}
+
+class KartaLojalnosciowa {
+  - numer: String
+  - dataWydania: LocalDate
+  - saldoPkt: int
+  - aktExp: int
+  - aktPoziom: Poziom
+  - partie: List<PartiaPunktow>
+  - operacje: List<OperacjaPunktowa>
+  + dodajPunkty(ilosc: int, exp: int, waznoscDni: int, dzis: LocalDate, opis: String): void
+  + pobierzPunktyFIFO(ilosc: int, dzis: LocalDate): boolean
+  + wygasPrzeterminowane(dzis: LocalDate): int
+  + punktyWygasajaceZa(dni: int, dzis: LocalDate): int
+  + przeliczPoziom(poziomy: List<Poziom>): void
+}
+
+class PartiaPunktow {
+  - startIlosc: int
+  - pozostalo: int
+  - terminWaznosci: LocalDate
+  + pobierz(ilosc: int): int
+  + czyWygasla(dzis: LocalDate): boolean
+  + wygasaZa(dni: int, dzis: LocalDate): boolean
+}
+
+class OperacjaPunktowa {
+  - id: Long
+  - data: LocalDate
+  - zmianaPkt: int
+  - zmianaExp: int
+  - opis: String
+}
+
+class Poziom {
+  - nazwa: NazwaPoziomu
+  - progExp: int
+  - mnoznikPunktow: double
+  - stalyRabat: int
+  + czySpelniony(exp: int): boolean
+}
+
+class KatalogNagrod {
+  - nagrody: List<Nagroda>
+  + dodaj(nagroda: Nagroda): void
+  + wycofaj(nagroda: Nagroda): void
+  + dostepneDlaPoziomu(poziom: Poziom): List<Nagroda>
+}
+
+abstract class Nagroda {
+  - id: Long
+  - nazwa: String
+  - koszt: int
+  - wymaganyPoziom: Poziom
+  + czyDostepna(poziom: Poziom): boolean
+  + wydaj(): String
+  + zwroc(): void
+}
+
+class NagrodaRzeczowa {
+  - dostIlosc: int
+  + zmniejszIlosc(ilosc: int): void
+  + zwiekszIlosc(ilosc: int): void
+}
+
+class NagrodaRabatowa {
+  - wartoscKodu: int
+  - aktywny: boolean
+  - kod: String
+  + isAktywny(): boolean
+  + wykorzystaj(): void
+}
+
+class Wymiana {
+  - id: Long
+  - data: LocalDate
+  - wydanyKod: String
+  - anulowana: boolean
+  + anuluj(): void
+}
+
+Uzytkownik <|-- Klient
+Uzytkownik <|-- Kasjer
+Uzytkownik <|-- Menedzer
+Nagroda <|-- NagrodaRzeczowa
+Nagroda <|-- NagrodaRabatowa
+
+Klient "1" -- "1" KartaLojalnosciowa
+Klient "1" -- "0..*" PostepMisji
+Klient "1" -- "0..*" Wymiana
+
+Kampania "1" *-- "0..*" Misja
+Misja "1" -- "0..*" PostepMisji
+PostepMisji "0..*" --> "1" Misja
+
+KartaLojalnosciowa "1" *-- "0..*" PartiaPunktow
+KartaLojalnosciowa "1" *-- "0..*" OperacjaPunktowa
+KartaLojalnosciowa "0..*" --> "1" Poziom
+Poziom "1" -- "1" NazwaPoziomu
+Misja "0..*" --> "1" TypMisji
+
+Przelicznik ..> Paragon
+Przelicznik ..> Poziom
+Kasjer ..> Paragon
+Kasjer ..> Wymiana
+KatalogNagrod "1" o-- "0..*" Nagroda
+Nagroda "0..*" --> "0..1" Poziom
+Wymiana "0..*" --> "1" Nagroda
+
+Zegar ..> KartaLojalnosciowa
+Zegar ..> Kampania
+MagazynDanych ..> KatalogNagrod
+MagazynDanych ..> KartaLojalnosciowa
+@enduml
