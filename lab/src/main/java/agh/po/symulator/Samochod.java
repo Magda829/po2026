@@ -42,10 +42,10 @@ public class Samochod extends Thread {
         start();
     }
 
-    public Samochod(String model, String nrRejst, int iloscBiegow) throws Exception {
+    public Samochod(String model, String nrRejst, int iloscBiegow, silnik silnik) throws Exception {
         this.model = model;
         this.nrRejst = nrRejst;
-        silnik = new Silnik();
+        this.silnik = silnik;
         skrzynia = new SkrzyniaBiegow(0, iloscBiegow, 0);
         pozycja = new Pozycja();
         sprzeglo = new Sprzeglo();

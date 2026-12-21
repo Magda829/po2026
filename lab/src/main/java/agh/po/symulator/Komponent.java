@@ -3,7 +3,7 @@ package agh.po.symulator;
 public class Komponent {
     protected String nazwa;
     protected int waga;
-    protected int cena;
+    protected double cena;
 
 
     public Komponent(String nazwa, int waga,int cena) {
@@ -21,7 +21,7 @@ public class Komponent {
         return waga;
     }
 
-    public int getCena() {
+    public double getCena() {
         return cena;
     }
 }

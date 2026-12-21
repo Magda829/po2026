@@ -19,6 +19,13 @@ public class Silnik extends Komponent {
         }
     }
 
+    public Silnik(String nazwa, int waga, double cena, int maxObroty) {
+        this.nazwa = nazwa;
+        this.waga = waga;
+        this.cena = cena;
+        this.maxObroty = maxObroty;
+    }
+
     public void uruchom() {
         obroty = 800;
         stanSilnika = true;
