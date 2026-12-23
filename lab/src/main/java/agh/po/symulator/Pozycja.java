@@ -38,7 +38,6 @@ public class Pozycja {
     }
 
     public boolean rowna(double x, double y) {
-        boolean czyRowna;
         if (x == getX() && y == getY()) {
             return true;
         } else {

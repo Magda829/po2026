@@ -29,20 +29,7 @@ public class Samochod extends Thread {
         }
     }
 
-    public Samochod() throws Exception {
-        this("", "", 0);
-        setDaemon(true);
-        start();
-
-    }
-
-    public Samochod(int iloscBiegow) throws Exception {
-        this("", "", iloscBiegow);
-        setDaemon(true);
-        start();
-    }
-
-    public Samochod(String model, String nrRejst, int iloscBiegow, silnik silnik) throws Exception {
+    public Samochod(String model, String nrRejst, int iloscBiegow, Silnik silnik) throws Exception {
         this.model = model;
         this.nrRejst = nrRejst;
         this.silnik = silnik;
@@ -51,6 +38,13 @@ public class Samochod extends Thread {
         sprzeglo = new Sprzeglo();
         setDaemon(true);
         start();
+    }
+
+    public Samochod() throws Exception {
+        this("", "", 0, new Silnik(6000));
+        setDaemon(true);
+        start();
+
     }
 
     public void wlacz() {

@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -82,7 +83,7 @@ public class SamochodController implements SamochodListener {
         }
     }
 
-    private void onAddCarButton() throws IOException {
+    public void onAddNewButton() throws IOException {
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("dodaj-samochod-view.fxml"));
         Stage stage = new Stage();
@@ -153,25 +154,25 @@ public class SamochodController implements SamochodListener {
         carView.setTranslateX(0);
         carView.setTranslateY(0);
         try {
-            samochody.add(new Samochod("Fiat", "KR 12345", 5));
+            samochody.add(new Samochod("Fiat", "KR 12345", 5, new Silnik()));
         } catch(Exception e) {
             pokazBlad(e.getMessage());
         }
-        try {
-            samochody.add(new Samochod("Audi", "KR 67890", 6));
-        } catch(Exception e) {
-            pokazBlad(e.getMessage());
-        }
-        try {
-            samochody.add(new Samochod("BMW", "TJE 676767", 6));
-        } catch(Exception e) {
-            pokazBlad(e.getMessage());
-        }
-        try {
-            samochody.add(new Samochod("Ford", "TK 78942", 6));
-        } catch(Exception e) {
-            pokazBlad(e.getMessage());
-        }
+//        try {
+//            samochody.add(new Samochod("Audi", "KR 67890", 6));
+//        } catch(Exception e) {
+//            pokazBlad(e.getMessage());
+//        }
+//        try {
+//            samochody.add(new Samochod("BMW", "TJE 676767", 6));
+//        } catch(Exception e) {
+//            pokazBlad(e.getMessage());
+//        }
+//        try {
+//            samochody.add(new Samochod("Ford", "TK 78942", 6));
+//        } catch(Exception e) {
+//            pokazBlad(e.getMessage());
+//        }
         carComboBox.setItems(samochody);
         carComboBox.getSelectionModel().selectFirst();
         samochod = (Samochod) carComboBox.getSelectionModel().getSelectedItem();
@@ -245,5 +246,4 @@ public class SamochodController implements SamochodListener {
     public void update() {
         Platform.runLater(() -> refresh());
     }
-
 }
