@@ -1,4 +1,7 @@
 public class Menedzer extends Uzytkownik {
+
+    public Menedzer() {}
+
     public void nowaMisja() {
 
     }
