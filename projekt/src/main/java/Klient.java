@@ -1,5 +1,6 @@
+import app.Uzytkownik;
+
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 public class Klient extends Uzytkownik {
     private String email;

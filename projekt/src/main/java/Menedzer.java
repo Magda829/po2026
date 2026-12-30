@@ -1,3 +1,5 @@
+import app.Uzytkownik;
+
 public class Menedzer extends Uzytkownik {
 
     public Menedzer() {}

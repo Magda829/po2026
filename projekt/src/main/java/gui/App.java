@@ -10,7 +10,7 @@ public class App extends Application {
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("signin.fxml"));
         stage.setTitle("Ekran logowania");
-        stage.setScene(new Scene(loader.load(), 1080, 760));
+        stage.setScene(new Scene(loader.load(), 602, 512));
         stage.show();
     }
     public static void main(String[] args) { launch(args); }
