@@ -23,6 +23,12 @@ public class KartaLojalnosciowa {
         return exp;
     }
 
+    public void dodajPunkty(int ilosc, int exp, int waznoscDni,
+                            LocalDate dzis, String opis) {
+        this.saldo += ilosc;
+        this.exp += exp;
+    }
+
 //    public Poziom getPoziom() {
 //        return poziom;
 //    }
