@@ -3,16 +3,17 @@ import java.time.LocalDate;
 public class KartaLojalnosciowa {
     private String numer;
     private LocalDate dataWydania;
-    //private Poziom aktPoziom;
+    private Poziom aktPoziom;
     private int exp;
     private int saldo;
+    Przelicznik przelicznik;
 
-    public KartaLojalnosciowa(String numer, LocalDate dataWydania, int exp, int saldo) { // Poziom aktPoziom
+    public KartaLojalnosciowa(String numer, LocalDate dataWydania, int exp, int saldo, Poziom aktPoziom) {
         this.numer = numer;
         this.dataWydania = dataWydania;
         this.exp = exp;
         this.saldo = saldo;
-        //this.aktPoziom = aktPoziom;
+        this.aktPoziom = aktPoziom;
     }
 
     public int getSaldo() {
@@ -29,14 +30,14 @@ public class KartaLojalnosciowa {
         this.exp += exp;
     }
 
-//    public Poziom getPoziom() {
-//        return poziom;
-//    }
+    public Poziom getPoziom() {
+        return aktPoziom;
+    }
 
-//    public void naliczZakup(Paragon paragon) {
-//        saldo += przelicznik.obliczPkt(paragon);
-//        exp += przelicznik.obliczExp(paragon);
-//    }
+    public void naliczZakup(Paragon paragon) {
+        saldo += przelicznik.obliczPkt(paragon, aktPoziom);
+        exp += przelicznik.obliczExp(paragon);
+    }
 
     public void pobierzPunkty(int punkty) {
         saldo -= punkty;
